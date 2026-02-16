@@ -1,0 +1,17 @@
+# Template development files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Test projects created during development
+test-*/
+demo-*/
+sample-*/
+
+# Temporary files
+*.tmp
+*.bak
+*~
