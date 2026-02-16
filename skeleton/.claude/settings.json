@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet *)",
+      "Bash(az *)",
+      "Bash(kubectl *)",
+      "Bash(git *)",
+      "Bash(npm *)",
+      "Bash(python *)",
+      "Bash(uv *)",
+      "Bash(specify *)",
+      "Bash(docker *)",
+      "Bash(bicep *)",
+      "Bash(helm *)"
+    ]
+  }
+}
