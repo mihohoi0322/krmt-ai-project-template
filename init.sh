@@ -2,16 +2,17 @@
 set -euo pipefail
 
 # ========================================
-# Usage: ./init.sh <project-name>
+# Usage: ./init.sh [project-name]
 # ========================================
 
-PROJECT_NAME="${1:?❌ Usage: ./init.sh <project-name>}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_NAME="${1:-$(basename "$SCRIPT_DIR")}"
 
 echo ""
-echo "🚀 プロジェクト '${PROJECT_NAME}' を作成します"
+echo "🚀 プロジェクト '${PROJECT_NAME}' を初期化します"
 echo "   AI Agent: Claude Code"
 echo "   Editor:   VS Code + GitHub Copilot"
+echo "   場所: $(pwd)"
 echo ""
 
 # ----------------------------------------
@@ -39,9 +40,7 @@ echo "   ✅ すべての前提条件を確認しました"
 # ----------------------------------------
 echo ""
 echo "📦 Spec Kit を初期化中..."
-specify init "${PROJECT_NAME}" --ai claude
-
-cd "${PROJECT_NAME}"
+specify init . --ai claude --name "${PROJECT_NAME}"
 
 # ----------------------------------------
 # 2. skeleton/ の中身をプロジェクトにコピー
@@ -121,11 +120,10 @@ git commit -m "chore: initialize ${PROJECT_NAME} with Spec Kit + Claude Code + C
 # ----------------------------------------
 echo ""
 echo "============================================"
-echo "✅ プロジェクト '${PROJECT_NAME}' の作成が完了しました！"
+echo "✅ プロジェクト '${PROJECT_NAME}' の初期化が完了しました！"
 echo "============================================"
 echo ""
 echo "次のステップ:"
-echo "  cd ${PROJECT_NAME}"
 echo "  code .                          # VS Code で開く"
 echo "  claude                          # Claude Code を起動"
 echo ""

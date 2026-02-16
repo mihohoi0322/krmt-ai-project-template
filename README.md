@@ -21,13 +21,22 @@ uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
 
 ### 1. テンプレートからリポジトリを作成
 
-GitHub で「Use this template」ボタンをクリック、またはクローンします。
+GitHub で「Use this template」ボタンをクリックして新しいリポジトリを作成します。
 
-### 2. init スクリプトを実行
+### 2. リポジトリをクローン
+
+```bash
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
+```
+
+### 3. init スクリプトを実行
 
 ```bash
 chmod +x init.sh  # 実行権限を付与（必要に応じて）
-./init.sh my-app
+./init.sh         # プロジェクト名は自動でリポジトリ名から取得
+# または
+./init.sh my-custom-name  # プロジェクト名を明示的に指定
 ```
 
 これにより以下が自動で行われます:
@@ -39,10 +48,9 @@ chmod +x init.sh  # 実行権限を付与（必要に応じて）
 5. カスタム constitution.md の配置
 6. プロジェクト名の埋め込みと Git コミット
 
-### 3. 開発開始
+### 4. 開発開始
 
 ```bash
-cd my-app
 code .                        # VS Code で開く
 claude                        # Claude Code を起動
 /speckit.constitution         # 原則を確認・調整
@@ -52,7 +60,7 @@ claude                        # Claude Code を起動
 ## ディレクトリ構成 (init 後)
 
 ```
-my-app/
+your-repo/                                 # GitHub Template から作成したリポジトリ
 ├── CLAUDE.md                              # Claude Code プロジェクト指示
 ├── .claude/
 │   ├── settings.json                      # Claude Code 許可コマンド設定
